@@ -1,0 +1,2149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LabPal — Optical Lab Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================
+       MODERN DESIGN SYSTEM — "Corn Pop" Edition
+       Sleek, clean, high-end native app aesthetic
+       ============================================ */
+    
+    :root {
+      /* Color Palette — Deep, sophisticated grays with vibrant accent */
+      --bg-primary: #0f1115;
+      --bg-secondary: #16181d;
+      --bg-tertiary: #1c1f26;
+      --bg-elevated: #22262e;
+      --bg-card: #1a1d24;
+      
+      /* Accent — Electric Teal/Optical Blue */
+      --accent: #00d4aa;
+      --accent-hover: #00b894;
+      --accent-glow: rgba(0, 212, 170, 0.15);
+      --accent-subtle: rgba(0, 212, 170, 0.08);
+      
+      /* Semantic Colors */
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --info: #3b82f6;
+      
+      /* Text Colors */
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-tertiary: #64748b;
+      --text-muted: #475569;
+      
+      /* Borders */
+      --border-subtle: rgba(148, 163, 184, 0.08);
+      --border-default: rgba(148, 163, 184, 0.12);
+      --border-hover: rgba(148, 163, 184, 0.2);
+      
+      /* Shadows — Subtle, diffuse, elegant */
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+      --shadow-glow: 0 0 40px rgba(0, 212, 170, 0.08);
+      
+      /* Typography */
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro', system-ui, sans-serif;
+      --font-mono: 'SF Mono', 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+      
+      /* Spacing Scale */
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      
+      /* Border Radius */
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 18px;
+      --radius-2xl: 24px;
+      --radius-full: 9999px;
+      
+      /* Transitions */
+      --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Reset & Base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    html {
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+    }
+
+    /* ============================================
+       HEADER — Sleek, minimal, premium
+       ============================================ */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 17, 21, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: var(--space-4) var(--space-8);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+    
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--accent), #00b4d8);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 4px 12px rgba(0, 212, 170, 0.3);
+    }
+    
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(to right, var(--text-primary), var(--text-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .brand-tagline {
+      font-size: 0.6875rem;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 500;
+    }
+    
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+    
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-4);
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-full);
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--radius-full);
+      background: var(--text-muted);
+      transition: background var(--transition-fast);
+    }
+    
+    .status-dot.connected {
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+    
+    .connection-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-tertiary);
+      background: var(--bg-secondary);
+      padding: var(--space-1) var(--space-3);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* ============================================
+       MAIN LAYOUT — Bento-Box Grid
+       ============================================ */
+    .app-container {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: var(--space-8);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-6);
+    }
+    
+    @media (max-width: 1200px) {
+      .app-container {
+        grid-template-columns: 1fr;
+        padding: var(--space-5);
+      }
+    }
+    
+    /* ============================================
+       CARDS — Premium floating panels
+       ============================================ */
+    .bento-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-2xl);
+      overflow: hidden;
+      transition: all var(--transition-base);
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .bento-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+    
+    .card-header {
+      padding: var(--space-6) var(--space-8);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    .card-title {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+    
+    .card-title-icon {
+      width: 28px;
+      height: 28px;
+      background: var(--bg-tertiary);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      border: 1px solid var(--border-subtle);
+    }
+    
+    .card-badge {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: var(--space-1) var(--space-3);
+      background: var(--bg-tertiary);
+      color: var(--text-secondary);
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-subtle);
+    }
+    
+    .card-body {
+      padding: var(--space-6) var(--space-8);
+    }
+    
+    .card-body-compact {
+      padding: var(--space-4) var(--space-6);
+    }
+
+    /* ============================================
+       BUTTONS — Sleek, tactile, premium
+       ============================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      padding: var(--space-3) var(--space-5);
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      border: none;
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+    
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg-primary);
+      box-shadow: 0 4px 12px rgba(0, 212, 170, 0.25);
+    }
+    
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(0, 212, 170, 0.35);
+    }
+    
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+    
+    .btn-secondary {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-default);
+    }
+    
+    .btn-secondary:hover {
+      background: var(--bg-elevated);
+      border-color: var(--border-hover);
+    }
+    
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+    }
+    
+    .btn-ghost:hover {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+    
+    .btn-sm {
+      padding: var(--space-2) var(--space-4);
+      font-size: 0.75rem;
+    }
+    
+    .btn-lg {
+      padding: var(--space-4) var(--space-8);
+      font-size: 0.9375rem;
+    }
+    
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+    }
+
+    /* ============================================
+       FORM ELEMENTS — Modern, rounded, animated
+       ============================================ */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    
+    .form-label {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-tertiary);
+    }
+    
+    .form-input,
+    .form-select {
+      width: 100%;
+      padding: var(--space-3) var(--space-4);
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: all var(--transition-fast);
+      outline: none;
+    }
+    
+    .form-input::placeholder {
+      color: var(--text-muted);
+    }
+    
+    .form-input:hover,
+    .form-select:hover {
+      border-color: var(--border-hover);
+    }
+    
+    .form-input:focus,
+    .form-select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+    
+    .form-input:disabled,
+    .form-select:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    .form-hint {
+      font-size: 0.75rem;
+      color: var(--text-tertiary);
+      font-style: italic;
+    }
+
+    /* Toggle Switch */
+    .toggle-group {
+      display: flex;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: var(--space-1);
+      gap: var(--space-1);
+    }
+    
+    .toggle-option {
+      flex: 1;
+      padding: var(--space-2) var(--space-4);
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    
+    .toggle-option:hover {
+      color: var(--text-primary);
+    }
+    
+    .toggle-option.active {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ============================================
+       RX MATRIX — Clean, elegant, readable
+       ============================================ */
+    .rx-section {
+      margin-bottom: var(--space-8);
+    }
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-5);
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    
+    .section-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-tertiary);
+    }
+    
+    .eye-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-5);
+    }
+    
+    @media (max-width: 768px) {
+      .eye-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .eye-card {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      transition: all var(--transition-base);
+    }
+    
+    .eye-card:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-elevated);
+    }
+    
+    .eye-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), 0 0 20px var(--accent-glow);
+    }
+    
+    .eye-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-5);
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    
+    .eye-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    
+    .eye-badge.od {
+      background: rgba(59, 130, 246, 0.1);
+      color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.2);
+    }
+    
+    .eye-badge.os {
+      background: rgba(16, 185, 129, 0.1);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+    
+    .eye-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    .rx-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-4);
+    }
+    
+    .rx-field {
+      position: relative;
+    }
+    
+    .rx-field.full-width {
+      grid-column: span 2;
+    }
+
+    /* ============================================
+       TABLES — Clean, minimal, elegant
+       ============================================ */
+    .data-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.8125rem;
+    }
+    
+    .data-table th {
+      text-align: left;
+      padding: var(--space-4) var(--space-5);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-tertiary);
+      border-bottom: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+    
+    .data-table td {
+      padding: var(--space-4) var(--space-5);
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      transition: all var(--transition-fast);
+    }
+    
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+    
+    .data-table tbody tr {
+      transition: all var(--transition-fast);
+    }
+    
+    .data-table tbody tr:hover {
+      background: var(--bg-tertiary);
+    }
+    
+    .data-table tbody tr:hover td {
+      color: var(--text-primary);
+    }
+
+    /* ============================================
+       STATUS BADGES — Pill-shaped, semantic
+       ============================================ */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-1) var(--space-3);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border-radius: var(--radius-full);
+      white-space: nowrap;
+    }
+    
+    .status-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: var(--radius-full);
+    }
+    
+    .status-badge.queued {
+      background: rgba(148, 163, 184, 0.1);
+      color: var(--text-secondary);
+    }
+    .status-badge.queued::before { background: var(--text-muted); }
+    
+    .status-badge.calculated {
+      background: rgba(59, 130, 246, 0.1);
+      color: #60a5fa;
+    }
+    .status-badge.calculated::before { background: #60a5fa; }
+    
+    .status-badge.sent_to_generator {
+      background: rgba(139, 92, 246, 0.1);
+      color: #a78bfa;
+    }
+    .status-badge.sent_to_generator::before { background: #a78bfa; }
+    
+    .status-badge.sent_to_edger {
+      background: rgba(245, 158, 11, 0.1);
+      color: #fbbf24;
+    }
+    .status-badge.sent_to_edger::before { background: #fbbf24; }
+    
+    .status-badge.completed {
+      background: rgba(16, 185, 129, 0.1);
+      color: #34d399;
+    }
+    .status-badge.completed::before { background: #34d399; }
+    
+    .status-badge.failed {
+      background: rgba(239, 68, 68, 0.1);
+      color: #f87171;
+    }
+    .status-badge.failed::before { background: #f87171; }
+    
+    .status-badge.finished_no_surfacing {
+      background: rgba(0, 212, 170, 0.1);
+      color: var(--accent);
+    }
+    .status-badge.finished_no_surfacing::before { background: var(--accent); }
+
+    /* ============================================
+       MACHINE CARDS — Grid of connected devices
+       ============================================ */
+    .machines-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-4);
+    }
+    
+    .machine-card {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-xl);
+      padding: var(--space-5);
+      transition: all var(--transition-base);
+    }
+    
+    .machine-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .machine-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+    
+    .machine-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--bg-elevated);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      border: 1px solid var(--border-subtle);
+    }
+    
+    .machine-info {
+      flex: 1;
+    }
+    
+    .machine-name {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    .machine-port {
+      font-size: 0.6875rem;
+      color: var(--text-tertiary);
+      font-family: var(--font-mono);
+    }
+    
+    .machine-type {
+      display: inline-block;
+      font-size: 0.625rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: var(--space-1) var(--space-2);
+      background: var(--accent-subtle);
+      color: var(--accent);
+      border-radius: var(--radius-sm);
+      margin-top: var(--space-2);
+    }
+    
+    .machine-status {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    
+    .machine-status.connected { color: var(--success); }
+    .machine-status.disconnected { color: var(--danger); }
+    .machine-status.mock { color: var(--warning); }
+
+    /* ============================================
+       STATS GRID — Quick metrics
+       ============================================ */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: var(--space-4);
+    }
+    
+    .stat-item {
+      text-align: center;
+      padding: var(--space-5);
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      transition: all var(--transition-base);
+    }
+    
+    .stat-item:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-elevated);
+    }
+    
+    .stat-value {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+    
+    .stat-label {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-tertiary);
+      margin-top: var(--space-2);
+    }
+
+    /* ============================================
+       LOG VIEWER — Monospace, dark, terminal-like
+       ============================================ */
+    .log-viewer {
+      max-height: 320px;
+      overflow-y: auto;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      line-height: 1.6;
+      background: var(--bg-secondary);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+    }
+    
+    .log-entry {
+      display: flex;
+      gap: var(--space-4);
+      padding: var(--space-2) 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    
+    .log-entry:last-child {
+      border-bottom: none;
+    }
+    
+    .log-time {
+      color: var(--text-muted);
+      white-space: nowrap;
+      min-width: 60px;
+    }
+    
+    .log-direction {
+      min-width: 50px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    
+    .log-entry.incoming .log-direction { color: var(--accent); }
+    .log-entry.outgoing .log-direction { color: var(--info); }
+    .log-entry.system .log-direction { color: var(--text-tertiary); }
+    
+    .log-machine {
+      min-width: 100px;
+      color: var(--text-secondary);
+    }
+    
+    .log-msg {
+      flex: 1;
+      color: var(--text-primary);
+    }
+    
+    .log-hex {
+      color: var(--text-muted);
+      font-size: 0.6875rem;
+      cursor: pointer;
+    }
+
+    /* ============================================
+       CALCULATION RESULTS — Success state
+       ============================================ */
+    .calc-results {
+      margin-top: var(--space-6);
+      padding: var(--space-6);
+      background: linear-gradient(135deg, rgba(0, 212, 170, 0.08), rgba(0, 180, 152, 0.04));
+      border: 1px solid rgba(0, 212, 170, 0.2);
+      border-radius: var(--radius-xl);
+      display: none;
+    }
+    
+    .calc-results.visible {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .calc-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-5);
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid rgba(0, 212, 170, 0.15);
+    }
+    
+    .calc-title {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-4);
+    }
+    
+    .calc-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+    }
+    
+    .calc-item label {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-tertiary);
+      margin-bottom: var(--space-2);
+    }
+    
+    .calc-item .value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+    }
+    
+    .oma-tag {
+      font-size: 0.625rem;
+      padding: var(--space-1) var(--space-2);
+      background: var(--accent-subtle);
+      color: var(--accent);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+    }
+    
+    .oma-snippet {
+      margin-top: var(--space-5);
+      padding: var(--space-4);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--text-secondary);
+      white-space: pre-wrap;
+      word-break: break-all;
+      display: none;
+    }
+    
+    .oma-snippet.visible {
+      display: block;
+    }
+
+    /* ============================================
+       MODAL — Glassmorphic overlay
+       ============================================ */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 17, 21, 0.8);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-6);
+    }
+    
+    .modal-overlay.active {
+      display: flex;
+    }
+    
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-2xl);
+      width: 100%;
+      max-width: 900px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      animation: modalIn 0.2s ease;
+    }
+    
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.98) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    
+    .modal-header {
+      padding: var(--space-6) var(--space-8);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      font-size: 1.25rem;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    
+    .modal-close:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+    
+    .modal-body {
+      padding: var(--space-6) var(--space-8);
+      overflow-y: auto;
+      flex: 1;
+    }
+    
+    .modal-footer {
+      padding: var(--space-5) var(--space-8);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: flex-end;
+      gap: var(--space-3);
+    }
+
+    /* ============================================
+       UTILITY CLASSES
+       ============================================ */
+    .empty-state {
+      text-align: center;
+      padding: var(--space-12) var(--space-8);
+      color: var(--text-tertiary);
+    }
+    
+    .empty-state-icon {
+      font-size: 2.5rem;
+      margin-bottom: var(--space-4);
+      opacity: 0.5;
+    }
+    
+    .flex-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+    
+    .flex-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+    
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-4);
+    }
+    
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-4);
+    }
+    
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-4);
+    }
+    
+    .text-mono {
+      font-family: var(--font-mono);
+    }
+    
+    .text-accent { color: var(--accent); }
+    .text-success { color: var(--success); }
+    .text-warning { color: var(--warning); }
+    .text-danger { color: var(--danger); }
+    
+    .mt-4 { margin-top: var(--space-4); }
+    .mt-6 { margin-top: var(--space-6); }
+    .mb-4 { margin-bottom: var(--space-4); }
+    .mb-6 { margin-bottom: var(--space-6); }
+    
+    /* Loading Spinner */
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid var(--border-default);
+      border-top-color: var(--accent);
+      border-radius: var(--radius-full);
+      animation: spin 0.8s linear infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: var(--space-6);
+      right: var(--space-6);
+      padding: var(--space-4) var(--space-6);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-xl);
+      font-size: 0.875rem;
+      color: var(--text-primary);
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: all var(--transition-slow);
+      z-index: 2000;
+    }
+    
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: var(--bg-secondary);
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-default);
+      border-radius: var(--radius-full);
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--border-hover);
+    }
+    
+    /* Disabled State */
+    .is-disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    
+    /* Trace Canvas */
+    .trace-canvas {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+    }
+    
+    /* Job Type Badge */
+    .job-type-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-top: var(--space-4);
+    }
+    
+    .job-type-badge.stock {
+      background: rgba(245, 158, 11, 0.1);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.2);
+    }
+    
+    .job-type-badge.surfaced {
+      background: rgba(0, 212, 170, 0.1);
+      color: var(--accent);
+      border: 1px solid rgba(0, 212, 170, 0.2);
+    }
+    
+    /* Auto-select status */
+    .auto-select-status {
+      font-size: 0.75rem;
+      margin-top: var(--space-2);
+    }
+    
+    .auto-select-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-1) var(--space-2);
+      background: var(--accent-subtle);
+      color: var(--accent);
+      border-radius: var(--radius-sm);
+      font-size: 0.625rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-left: var(--space-2);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-icon">⚙️</div>
+      <div class="brand-text">
+        <div class="brand-name">LabPal</div>
+        <div class="brand-tagline">Optical Lab Management</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="status-pill">
+        <span id="wsIndicator" class="status-dot"></span>
+        <span>Dashboard</span>
+      </div>
+      <div class="connection-badge" id="connectionCount">Jobs: 0</div>
+      <button class="btn btn-secondary btn-sm" onclick="openLensModal()">
+        <span>📚</span>
+        <span>Lens Library</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="app-container">
+    <!-- Left Column -->
+    <div class="flex-col">
+      <!-- Active Job Queue -->
+      <div class="bento-card">
+        <div class="card-header">
+          <div class="card-title">
+            <div class="card-title-icon">📋</div>
+            <span>Active Job Queue</span>
+          </div>
+          <div class="card-badge" id="jobCount">0 jobs</div>
+        </div>
+        <div class="card-body-compact" style="padding: 0;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Job ID</th>
+                <th>Customer</th>
+                <th>Type</th>
+                <th>RX</th>
+                <th>Tool Curves</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="jobTableBody"></tbody>
+          </table>
+          <div class="empty-state" id="emptyJobs">
+            <div class="empty-state-icon">📭</div>
+            <div>No jobs in queue</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Connected Machines -->
+      <div class="bento-card">
+        <div class="card-header">
+          <div class="card-title">
+            <div class="card-title-icon">🔌</div>
+            <span>Connected Machines</span>
+          </div>
+          <div class="card-badge" id="machineCount">0</div>
+        </div>
+        <div class="card-body">
+          <div class="machines-grid" id="machineGrid"></div>
+        </div>
+      </div>
+
+      <!-- Queue Statistics -->
+      <div class="bento-card">
+        <div class="card-header">
+          <div class="card-title">
+            <div class="card-title-icon">📊</div>
+            <span>Queue Statistics</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="stats-grid" id="statsGrid">
+            <div class="stat-item">
+              <div class="stat-value" id="statTotal">0</div>
+              <div class="stat-label">Total</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" id="statCalculated">0</div>
+              <div class="stat-label">Calculated</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" id="statFinished">0</div>
+              <div class="stat-label">Stock</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" id="statGenerator">0</div>
+              <div class="stat-label">→ Generator</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" id="statEdger">0</div>
+              <div class="stat-label">→ Edger</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" id="statCompleted">0</div>
+              <div class="stat-label">Completed</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column -->
+    <div class="flex-col">
+      <!-- Job Creator -->
+      <div class="bento-card">
+        <div class="card-header">
+          <div class="card-title">
+            <div class="card-title-icon">🔬</div>
+            <span>Job Creator — Surfacing Calculator</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <form id="calcForm">
+            <!-- Job Type Toggle -->
+            <div class="rx-section">
+              <div class="section-header">
+                <span class="section-title">Job Type</span>
+              </div>
+              <div class="toggle-group" id="jobTypeToggle">
+                <button type="button" class="toggle-option active" data-value="semi-finished" onclick="setJobType('semi-finished')">
+                  🔧 Semi-Finished
+                </button>
+                <button type="button" class="toggle-option" data-value="finished" onclick="setJobType('finished')">
+                  ✅ Finished Stock
+                </button>
+              </div>
+              <input type="hidden" id="isFinishedLens" value="false">
+              <div id="jobTypeBadge"></div>
+            </div>
+
+            <!-- Customer Information -->
+            <div class="rx-section">
+              <div class="section-header">
+                <span class="section-title">Customer Information</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Patient Name</label>
+                <input type="text" id="customerName" class="form-input" placeholder="e.g., Jane Doe" required>
+              </div>
+            </div>
+
+            <!-- Lens Blank Selection -->
+            <div id="surfacingSection">
+              <div class="rx-section">
+                <div class="section-header">
+                  <span class="section-title">Lens Blank Selection</span>
+                </div>
+                <div class="form-group mb-4">
+                  <label class="form-label">Select Lens Family</label>
+                  <select id="lensFamilySelect" class="form-select">
+                    <option value="">— Select a Lens —</option>
+                  </select>
+                  <div class="form-hint">Auto-selects base curve from RX</div>
+                </div>
+                
+                <div id="autoSelectStatus" class="auto-select-status"></div>
+                
+                <div class="grid-4">
+                  <div class="form-group">
+                    <label class="form-label">Material</label>
+                    <select id="lensMaterial" class="form-select" required>
+                      <option value="CR39">CR-39 (n=1.498)</option>
+                      <option value="POLY">Polycarbonate (n=1.586)</option>
+                      <option value="TRIVEX">Trivex (n=1.530)</option>
+                      <option value="HI-INDEX-1.60">Hi-Index 1.60</option>
+                      <option value="HI-INDEX-1.67">Hi-Index 1.67</option>
+                      <option value="HI-INDEX-1.74">Hi-Index 1.74</option>
+                      <option value="CROWN">Crown Glass (n=1.523)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">
+                      Nominal BC
+                      <span id="autoSelectBadge" class="auto-select-badge" style="display: none;">Auto</span>
+                    </label>
+                    <input type="number" id="nominalBaseCurve" class="form-input" step="0.25" value="4.00" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">True BC</label>
+                    <input type="number" id="trueBaseCurve" class="form-input" step="0.01" value="6.12" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">CT (mm)</label>
+                    <input type="number" id="centerThickness" class="form-input" step="0.1" value="2.0" required>
+                  </div>
+                </div>
+                
+                <div id="overrideSection" style="display: none; margin-top: var(--space-4);">
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="overrideSelection()">
+                    🔄 Override Selection
+                  </button>
+                  <span style="font-size: 0.75rem; color: var(--text-tertiary); margin-left: var(--space-3);">
+                    Select a different base curve from this family
+                  </span>
+                  <select id="lensCurveSelect" class="form-select" style="display: none; margin-top: var(--space-3);">
+                    <option value="">— Manual override —</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tracer Verification -->
+            <div class="rx-section">
+              <div class="section-header">
+                <span class="section-title">Tracer Verification — 4t Frame Trace</span>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Existing Job ID with Trace Data</label>
+                <div class="flex-row">
+                  <input type="text" id="traceJobId" class="form-input" placeholder="e.g., JOB-001" style="flex: 1;">
+                  <button type="button" class="btn btn-primary" onclick="pullTrace()" id="pullTraceBtn">
+                    ⬇ Pull Trace
+                  </button>
+                </div>
+              </div>
+              <div id="traceStatus" style="font-size: 0.75rem; color: var(--text-tertiary); margin-top: var(--space-3);"></div>
+              <div id="traceCanvasContainer" style="display: none; margin-top: var(--space-4);">
+                <div class="grid-2">
+                  <div>
+                    <canvas id="traceCanvas" width="300" height="300" class="trace-canvas"></canvas>
+                  </div>
+                  <div>
+                    <div style="font-size: 0.875rem; font-weight: 600; margin-bottom: var(--space-3);">📐 Frame Measurements</div>
+                    <div id="traceMeasurements" style="font-size: 0.8125rem; line-height: 1.8; color: var(--text-secondary);">
+                      <div style="color: var(--text-tertiary);">Pull a trace to see measurements</div>
+                    </div>
+                    <div id="traceSafetyCheck" style="margin-top: var(--space-4);"></div>
+                  </div>
+                </div>
+                <div id="traceClearBtn" style="text-align: right; margin-top: var(--space-3);">
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="clearTrace()">Clear Trace</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Prescription -->
+            <div class="rx-section">
+              <div class="section-header">
+                <span class="section-title">Prescription (RX)</span>
+              </div>
+              <div class="eye-grid">
+                <!-- Right Eye -->
+                <div class="eye-card" id="odCard">
+                  <div class="eye-header">
+                    <div class="eye-badge od">OD</div>
+                    <span class="eye-label">Right Eye</span>
+                  </div>
+                  <div class="rx-grid">
+                    <div class="rx-field">
+                      <label class="form-label">Sphere (SPH)</label>
+                      <input type="number" id="odSphere" class="form-input" step="0.25" placeholder="-2.50" required>
+                    </div>
+                    <div class="rx-field">
+                      <label class="form-label">Cylinder (CYL)</label>
+                      <input type="number" id="odCylinder" class="form-input" step="0.25" placeholder="-0.75" required>
+                    </div>
+                    <div class="rx-field">
+                      <label class="form-label">Axis (AX) °</label>
+                      <input type="number" id="odAxis" class="form-input" min="0" max="180" step="1" placeholder="180" required>
+                    </div>
+                    <div class="rx-field">
+                      <label class="form-label">Add (ADD)</label>
+                      <input type="number" id="odAdd" class="form-input" step="0.25" placeholder="+1.75">
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Left Eye -->
+                <div class="eye-card" id="osCard">
+                  <div class="eye-header">
+                    <div class="eye-badge os">OS</div>
+                    <span class="eye-label">Left Eye</span>
+                  </div>
+                  <div class="rx-grid">
+                    <div class="rx-field">
+                      <label class="form-label">Sphere (SPH)</label>
+                      <input type="number" id="osSphere" class="form-input" step="0.25" placeholder="-3.00" required>
+                    </div>
+                    <div class="rx-field">
+                      <label class="form-label">Cylinder (CYL)</label>
+                      <input type="number" id="osCylinder" class="form-input" step="0.25" placeholder="-1.00" required>
+                    </div>
+                    <div class="rx-field">
+                      <label class="form-label">Axis (AX) °</label>
+                      <input type="number" id="osAxis" class="form-input" min="0" max="180" step="1" placeholder="90" required>
+                    </div>
+                    <div class="rx-field">
+                      <label class="form-label">Add (ADD)</label>
+                      <input type="number" id="osAdd" class="form-input" step="0.25" placeholder="+1.75">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Submit -->
+            <div class="flex-row" style="margin-top: var(--space-6);">
+              <button type="submit" class="btn btn-primary btn-lg" id="computeBtn">
+                <span>⚡</span>
+                <span>Compute Job & Send to Generator</span>
+              </button>
+              <span id="calcStatus" style="font-size: 0.8125rem; color: var(--text-tertiary);"></span>
+            </div>
+          </form>
+
+          <!-- Calculation Results -->
+          <div class="calc-results" id="calcResults">
+            <div class="calc-header">
+              <span>✅</span>
+              <span class="calc-title">Calculation Complete — Tool Curves Ready</span>
+            </div>
+            <div class="eye-grid">
+              <div>
+                <div class="eye-header" style="margin-bottom: var(--space-4);">
+                  <div class="eye-badge od">OD</div>
+                  <span class="eye-label">Right Eye</span>
+                </div>
+                <div class="calc-grid">
+                  <div class="calc-item">
+                    <label>Tool Curve SPH <span class="oma-tag">LCS</span></label>
+                    <div class="value" id="odLcs">—</div>
+                  </div>
+                  <div class="calc-item">
+                    <label>Tool Curve CYL <span class="oma-tag">LCC</span></label>
+                    <div class="value" id="odLcc">—</div>
+                  </div>
+                  <div class="calc-item">
+                    <label>Generator Axis <span class="oma-tag">LCA</span></label>
+                    <div class="value" id="odLca">—</div>
+                  </div>
+                  <div class="calc-item">
+                    <label>Transposed RX</label>
+                    <div class="value" id="odTransposed" style="font-size: 0.875rem;">—</div>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <div class="eye-header" style="margin-bottom: var(--space-4);">
+                  <div class="eye-badge os">OS</div>
+                  <span class="eye-label">Left Eye</span>
+                </div>
+                <div class="calc-grid">
+                  <div class="calc-item">
+                    <label>Tool Curve SPH <span class="oma-tag">LCS</span></label>
+                    <div class="value" id="osLcs">—</div>
+                  </div>
+                  <div class="calc-item">
+                    <label>Tool Curve CYL <span class="oma-tag">LCC</span></label>
+                    <div class="value" id="osLcc">—</div>
+                  </div>
+                  <div class="calc-item">
+                    <label>Generator Axis <span class="oma-tag">LCA</span></label>
+                    <div class="value" id="osLca">—</div>
+                  </div>
+                  <div class="calc-item">
+                    <label>Transposed RX</label>
+                    <div class="value" id="osTransposed" style="font-size: 0.875rem;">—</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="oma-snippet" id="omaSnippet"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Serial Traffic Log -->
+      <div class="bento-card">
+        <div class="card-header">
+          <div class="card-title">
+            <div class="card-title-icon">📡</div>
+            <span>Serial Traffic Log</span>
+          </div>
+          <div class="flex-row">
+            <button class="btn btn-ghost btn-sm" id="clearLogsBtn">Clear</button>
+            <div class="card-badge" id="logCount">0</div>
+          </div>
+        </div>
+        <div class="card-body-compact">
+          <div class="log-viewer" id="logViewer">
+            <div class="empty-state">
+              <div class="empty-state-icon">📡</div>
+              <div>Waiting for serial traffic...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lens Library Modal -->
+  <div class="modal-overlay" id="lensModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">📚 Lens Library — Saved Lens Blanks</div>
+        <button class="modal-close" onclick="closeLensModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.8125rem; color: var(--text-tertiary); margin-bottom: var(--space-5);">
+          Save and manage your semi-finished lens blanks.
+        </p>
+        <div class="grid-3" style="background: var(--bg-tertiary); padding: var(--space-5); border-radius: var(--radius-xl); border: 1px dashed var(--border-default); margin-bottom: var(--space-6);">
+          <div class="form-group">
+            <label class="form-label">Brand Name</label>
+            <input type="text" id="newLensBrand" class="form-input" placeholder="e.g., Essilor CR-39 6.00">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Material Type</label>
+            <select id="newLensMaterial" class="form-select">
+              <option value="CR39">CR-39 (n=1.498)</option>
+              <option value="POLY">Polycarbonate (n=1.586)</option>
+              <option value="TRIVEX">Trivex (n=1.530)</option>
+              <option value="HI-INDEX-1.60">Hi-Index 1.60</option>
+              <option value="HI-INDEX-1.67">Hi-Index 1.67</option>
+              <option value="HI-INDEX-1.74">Hi-Index 1.74</option>
+              <option value="CROWN">Crown Glass (n=1.523)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Refractive Index</label>
+            <input type="number" id="newLensIndex" class="form-input" step="0.001" placeholder="1.498">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nominal BC (D)</label>
+            <input type="number" id="newLensNominal" class="form-input" step="0.25" placeholder="6.00">
+          </div>
+          <div class="form-group">
+            <label class="form-label">True BC (D)</label>
+            <input type="number" id="newLensTrue" class="form-input" step="0.01" placeholder="6.12">
+          </div>
+          <div class="form-group">
+            <label class="form-label">CT Blank (mm)</label>
+            <input type="number" id="newLensCT" class="form-input" step="0.1" placeholder="2.0">
+          </div>
+          <div class="form-group" style="display: flex; align-items: flex-end;">
+            <button class="btn btn-primary" onclick="addLens()">
+              <span>➕</span>
+              <span>Save Lens</span>
+            </button>
+          </div>
+        </div>
+        <div style="overflow-x: auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Brand</th>
+                <th>Material</th>
+                <th>Index</th>
+                <th>Nominal BC</th>
+                <th>True BC</th>
+                <th>CT</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="lensTableBody"></tbody>
+          </table>
+          <div class="empty-state" id="emptyLenses" style="padding: var(--space-8);">
+            <div class="empty-state-icon">🔍</div>
+            <div>No lens blanks saved yet</div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeLensModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // [JavaScript remains the same as before - functionality unchanged]
+    const WS_URL = `ws://${window.location.hostname}:3002`;
+    let jobs = [], machines = [], lensCatalog = [];
+    let stats = { total:0, queued:0, calculated:0, sentToGenerator:0, sentToEdger:0, completed:0, failed:0 };
+    let connected = false, jobType = 'semi-finished';
+
+    const $ = id => document.getElementById(id);
+    const jobTableBody = $('jobTableBody'), emptyJobs = $('emptyJobs');
+    const machineGrid = $('machineGrid'), logViewer = $('logViewer');
+    const jobCount = $('jobCount'), machineCount = $('machineCount'), logCount = $('logCount'), connectionCount = $('connectionCount');
+    const wsIndicator = $('wsIndicator'), calcForm = $('calcForm'), computeBtn = $('computeBtn'), calcStatus = $('calcStatus');
+    const calcResults = $('calcResults'), omaSnippet = $('omaSnippet'), toast = $('toast');
+    const statTotal = $('statTotal'), statCalculated = $('statCalculated'), statFinished = $('statFinished');
+    const statGenerator = $('statGenerator'), statEdger = $('statEdger'), statCompleted = $('statCompleted');
+    const odLcs = $('odLcs'), odLcc = $('odLcc'), odLca = $('odLca'), odTransposed = $('odTransposed');
+    const osLcs = $('osLcs'), osLcc = $('osLcc'), osLca = $('osLca'), osTransposed = $('osTransposed');
+    const lensModal = $('lensModal'), surfacingSection = $('surfacingSection'), jobTypeBadge = $('jobTypeBadge');
+
+    const MATERIAL_INDEX = { 'CR39':1.498, 'POLY':1.586, 'TRIVEX':1.530, 'HI-INDEX-1.60':1.600, 'HI-INDEX-1.67':1.670, 'HI-INDEX-1.74':1.740, 'CROWN':1.523 };
+
+    // Job Type Toggle
+    function setJobType(type) {
+      jobType = type;
+      $('isFinishedLens').value = type === 'finished' ? 'true' : 'false';
+      document.querySelectorAll('.toggle-option').forEach(b => b.classList.toggle('active', b.dataset.value === type));
+
+      if (type === 'finished') {
+        surfacingSection.classList.add('is-disabled');
+        jobTypeBadge.innerHTML = '<div class="job-type-badge stock">✅ STOCK / FINISHED — NO SURFACING REQUIRED</div>';
+        computeBtn.innerHTML = '<span>📦</span><span>Queue Finished Lens (No Generator)</span>';
+      } else {
+        surfacingSection.classList.remove('is-disabled');
+        jobTypeBadge.innerHTML = '<div class="job-type-badge surfaced">🔧 SEMI-FINISHED — Generator surfacing required</div>';
+        computeBtn.innerHTML = '<span>⚡</span><span>Compute Job & Send to Generator</span>';
+      }
+    }
+
+    // WebSocket
+    let ws = null;
+    function connectWS() {
+      if (ws && ws.readyState === WebSocket.OPEN) return;
+      ws = new WebSocket(WS_URL);
+      ws.onopen = () => { connected = true; wsIndicator.classList.add('connected'); };
+      ws.onclose = () => { connected = false; wsIndicator.classList.remove('connected'); setTimeout(connectWS, 3000); };
+      ws.onmessage = (e) => { try { handleMsg(JSON.parse(e.data)); } catch(ex) {} };
+    }
+    function handleMsg(m) {
+      switch(m.type) {
+        case 'initial_state': jobs=m.jobs||[]; machines=m.machines||[]; stats=m.stats||stats; renderAll(); renderLogsBulk(m.logs||[]); break;
+        case 'job_created': jobs=[m.job,...jobs]; renderJobs(); renderStats(); showToast(`Job ${m.job.id} created`); break;
+        case 'job_updated': jobs=jobs.map(j=>j.id===m.job.id?m.job:j); renderJobs(); renderStats(); break;
+        case 'job_deleted': jobs=jobs.filter(j=>j.id!==m.jobId); renderJobs(); renderStats(); break;
+        case 'serial_log': appendLog(m.entry); break;
+      }
+    }
+    function renderAll() { renderJobs(); renderMachines(); renderStats(); }
+
+    function renderJobs() {
+      if (!jobs.length) { jobTableBody.innerHTML=''; emptyJobs.style.display='block'; jobCount.textContent='0 jobs'; connectionCount.textContent='Jobs: 0'; return; }
+      emptyJobs.style.display='none'; jobCount.textContent=`${jobs.length} jobs`; connectionCount.textContent=`Jobs: ${jobs.length}`;
+      const sc = { queued:'queued', calculated:'calculated', sent_to_generator:'sent_to_generator', sent_to_edger:'sent_to_edger', completed:'completed', failed:'failed', finished_no_surfacing:'finished_no_surfacing' };
+      const sl = { queued:'Queued', calculated:'Calculated', sent_to_generator:'→ Generator', sent_to_edger:'→ Edger', completed:'Completed', failed:'Failed', finished_no_surfacing:'Stock' };
+      jobTableBody.innerHTML = jobs.map(j => {
+        const typeIcon = j.isFinishedLens ? '📦' : '🔧';
+        const rx = `SPH ${j.sphere>=0?'+':''}${j.sphere} / CYL ${j.cylinder>=0?'+':''}${j.cylinder}`;
+        const tools = j.lensCurveSpherical!==undefined ? `LCS ${j.lensCurveSpherical.toFixed(2)}` : (j.isFinishedLens ? 'Stock' : '—');
+        const sc2 = sc[j.status]||'queued'; const sl2 = sl[j.status]||j.status;
+        return `<tr><td><strong class="text-mono">${j.id}</strong></td><td>${j.patientName}</td><td>${typeIcon}</td><td class="text-mono" style="font-size: 0.75rem;">${rx}</td><td class="text-mono" style="font-size: 0.75rem;">${tools}</td><td><span class="status-badge ${sc2}">${sl2}</span></td><td><div class="flex-row"><button class="btn btn-ghost btn-sm" onclick="printTicket('${j.id}')">🖨️</button><button class="btn btn-ghost btn-sm" onclick="deleteJob('${j.id}')" style="color: var(--danger);">🗑️</button></div></td></tr>`;
+      }).join('');
+    }
+
+    function renderMachines() {
+      if (!machines.length) { machineGrid.innerHTML='<div class="empty-state"><div class="empty-state-icon">🔌</div><div>No machines configured</div></div>'; machineCount.textContent='0'; return; }
+      machineCount.textContent=machines.length;
+      const icons = { tracer:'🔍', generator:'⚡', edger:'🔄' };
+      machineGrid.innerHTML = machines.map(m => {
+        const statusClass = m.mockMode ? 'mock' : (m.connected?'connected':'disconnected');
+        const statusText = m.mockMode ? 'Mock Mode' : (m.connected?'Connected':'Disconnected');
+        return `<div class="machine-card"><div class="machine-header"><div class="machine-icon">${icons[m.type]||'🔧'}</div><div class="machine-info"><div class="machine-name">${m.name}</div><div class="machine-port">${m.id}</div></div></div><div class="machine-type">${m.type}</div><div class="machine-status ${statusClass}"><span class="status-dot ${m.connected||m.mockMode?'connected':''}"></span>${statusText}</div></div>`;
+      }).join('');
+    }
+
+    function renderStats() {
+      statTotal.textContent=jobs.length;
+      statCalculated.textContent=jobs.filter(j=>j.status==='calculated').length;
+      statFinished.textContent=jobs.filter(j=>j.isFinishedLens||j.status==='finished_no_surfacing').length;
+      statGenerator.textContent=jobs.filter(j=>j.status==='sent_to_generator').length;
+      statEdger.textContent=jobs.filter(j=>j.status==='sent_to_edger').length;
+      statCompleted.textContent=jobs.filter(j=>j.status==='completed').length;
+    }
+
+    function renderLogsBulk(logs) {
+      if (!logs||!logs.length) { logViewer.innerHTML='<div class="empty-state"><div class="empty-state-icon">📡</div><div>Waiting for serial traffic...</div></div>'; logCount.textContent='0'; return; }
+      logCount.textContent=logs.length; logViewer.innerHTML=logs.map(e=>renderLogEntry(e)).join(''); logViewer.scrollTop=logViewer.scrollHeight;
+    }
+    function appendLog(entry) {
+      const e = logViewer.querySelector('.empty-state'); if(e) e.remove();
+      const el = document.createElement('div'); el.innerHTML=renderLogEntry(entry);
+      logViewer.appendChild(el.firstElementChild); logViewer.scrollTop=logViewer.scrollHeight;
+      logCount.textContent=(parseInt(logCount.textContent)||0)+1;
+      while(logViewer.children.length>500) logViewer.removeChild(logViewer.firstChild);
+    }
+    function renderLogEntry(e) {
+      const t = new Date(e.timestamp).toLocaleTimeString();
+      return `<div class="log-entry ${e.direction}"><span class="log-time">${t}</span><span class="log-direction">${e.direction}</span><span class="log-machine">[${e.machineId}]</span><span class="log-msg">${e.message}</span>${e.rawHex?`<span class="log-hex" title="${e.rawHex}">[HEX]</span>`:''}</div>`;
+    }
+
+    async function printTicket(id) {
+      try {
+        showToast(`🖨️ Generating tray ticket for ${id}...`);
+        const res = await fetch(`/api/jobs/${id}/print`);
+        if (!res.ok) { const err = await res.json(); showToast(`Print failed: ${err.error}`); return; }
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        window.open(url, '_blank');
+        showToast(`✅ Tray ticket opened for ${id}`);
+      } catch (err) { showToast(`Print error: ${err.message}`); }
+    }
+
+    async function deleteJob(id) {
+      const r = await fetch(`/api/jobs/${id}`,{method:'DELETE'});
+      if(r.ok) { jobs=jobs.filter(j=>j.id!==id); renderJobs(); renderStats(); showToast(`Job ${id} deleted`); }
+    }
+
+    // Lens Catalog
+    async function refreshLensCatalog() {
+      try {
+        const r = await fetch('/api/lenses'); const d = await r.json();
+        lensCatalog = d.lenses||[];
+        $('lensFamilySelect').innerHTML = '<option value="">— Select a Lens —</option>' + lensCatalog.map(l => `<option value="${l.id}">${l.brand_name} (${l.material_type}, BCn=${l.nominal_base_curve})</option>`).join('');
+        renderLensTable();
+      } catch(e) { console.error('Lens refresh failed:', e); }
+    }
+    function renderLensTable() {
+      if (!lensCatalog.length) { $('lensTableBody').innerHTML=''; $('emptyLenses').style.display='block'; return; }
+      $('emptyLenses').style.display='none';
+      $('lensTableBody').innerHTML = lensCatalog.map(l => `<tr><td class="text-mono">${l.id}</td><td>${l.brand_name}</td><td>${l.material_type}</td><td class="text-mono">${l.refractive_index.toFixed(3)}</td><td class="text-mono">${l.nominal_base_curve.toFixed(2)}</td><td class="text-mono">${l.true_base_curve.toFixed(2)}</td><td class="text-mono">${l.center_thickness_blank.toFixed(1)}</td><td><button class="btn btn-ghost btn-sm" onclick="deleteLens(${l.id})" style="color: var(--danger);">🗑️</button></td></tr>`).join('');
+    }
+    async function addLens() {
+      const brand = $('newLensBrand').value.trim(), mat = $('newLensMaterial').value;
+      const idx = parseFloat($('newLensIndex').value), nom = parseFloat($('newLensNominal').value), tru = parseFloat($('newLensTrue').value), ct = parseFloat($('newLensCT').value);
+      if (!brand||!mat||!idx||!nom||!tru||!ct) { showToast('Fill all fields'); return; }
+      const r = await fetch('/api/lenses', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({brand_name:brand, material_type:mat, refractive_index:idx, nominal_base_curve:nom, true_base_curve:tru, center_thickness_blank:ct}) });
+      if (r.ok) { showToast('Lens saved!'); $('newLensBrand').value=''; $('newLensIndex').value=''; $('newLensNominal').value=''; $('newLensTrue').value=''; $('newLensCT').value=''; await refreshLensCatalog(); }
+      else { const e = await r.json(); showToast(`Error: ${e.error}`); }
+    }
+    async function deleteLens(id) { const r = await fetch(`/api/lenses/${id}`,{method:'DELETE'}); if(r.ok) { showToast('Deleted'); await refreshLensCatalog(); } }
+    function openLensModal() { lensModal.classList.add('active'); refreshLensCatalog(); }
+    function closeLensModal() { lensModal.classList.remove('active'); }
+    $('newLensMaterial').addEventListener('change', function() { const idx = MATERIAL_INDEX[this.value]; if (idx) $('newLensIndex').value = idx; });
+    $('newLensMaterial').dispatchEvent(new Event('change'));
+    lensModal.addEventListener('click', function(e) { if (e.target === this) closeLensModal(); });
+
+    // Form Submit
+    calcForm.addEventListener('submit', async (e) => {
+      if ($('isFinishedLens').value !== 'true' && !currentTraceData) {
+        showToast('⚠️ No trace data found. Please run the 4t Tracer first.');
+        return;
+      }
+      e.preventDefault();
+      const customerName = $('customerName').value.trim();
+      const isFinished = $('isFinishedLens').value === 'true';
+
+      function getRx(p) {
+        return {
+          sphere: parseFloat($(`${p}Sphere`).value),
+          cylinder: parseFloat($(`${p}Cylinder`).value),
+          axis: parseInt($(`${p}Axis`).value, 10),
+          add: $(`${p}Add`).value ? parseFloat($(`${p}Add`).value) : undefined,
+        };
+      }
+
+      computeBtn.disabled = true;
+      computeBtn.innerHTML = '<div class="spinner"></div><span>Processing...</span>';
+      calcStatus.textContent = isFinished ? 'Queuing stock lens...' : 'Calculating surfacing curves...';
+      calcResults.classList.remove('visible');
+      omaSnippet.classList.remove('visible');
+
+      try {
+        if (isFinished) {
+          const rx = getRx('od');
+          const payload = { patientName: customerName, sphere: rx.sphere, cylinder: rx.cylinder, axis: rx.axis, add: rx.add, lensMaterial: 'Stock Lens' };
+          const res = await fetch('/api/jobs/finished', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+          if (!res.ok) { const e = await res.json(); throw new Error(e.error||'Failed'); }
+          const data = await res.json();
+          showToast(`✅ Stock job ${data.id} created`);
+          calcStatus.innerHTML = `✅ Stock job <strong>${data.id}</strong> queued`;
+        } else {
+          const materialKey = $('lensMaterial').value;
+          const nominalBaseCurve = parseFloat($('nominalBaseCurve').value);
+          const trueBaseCurve = parseFloat($('trueBaseCurve').value);
+          const centerThickness = parseFloat($('centerThickness').value);
+          const payload = {
+            customerName,
+            rightEye: { rx: getRx('od'), blank: { materialKey, nominalBaseCurve, trueBaseCurve, centerThickness } },
+            leftEye: { rx: getRx('os'), blank: { materialKey, nominalBaseCurve, trueBaseCurve, centerThickness } },
+          };
+          const res = await fetch('/api/jobs/calculate', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+          if (!res.ok) { const e = await res.json(); throw new Error(e.error||'Calculation failed'); }
+          const data = await res.json();
+          showCalcResults(data);
+          showToast(`✅ Job ${data.jobId} created`);
+          calcStatus.innerHTML = `✅ Job <strong>${data.jobId}</strong> created`;
+        }
+      } catch(err) {
+        showToast(`Error: ${err.message}`);
+        calcStatus.textContent = `❌ ${err.message}`;
+        calcStatus.style.color = 'var(--danger)';
+      } finally {
+        computeBtn.disabled = false;
+        computeBtn.innerHTML = isFinished ? '<span>📦</span><span>Queue Finished Lens</span>' : '<span>⚡</span><span>Compute Job & Send to Generator</span>';
+      }
+    });
+
+    function showCalcResults(data) {
+      const r=data.rightEye, l=data.leftEye;
+      odLcs.textContent=`${r.toolCurveSpherical.toFixed(2)} D`; odLcc.textContent=`${r.toolCurveCylindrical.toFixed(2)} D`; odLca.textContent=`${r.generatorAxis}°`;
+      odTransposed.textContent = r.transposed?`Transposed: SPH ${r.transposedRx.sphere.toFixed(2)} / CYL ${r.transposedRx.cylinder.toFixed(2)} / AX ${r.transposedRx.axis}°`:`SPH ${r.rx.sphere.toFixed(2)} / CYL ${r.rx.cylinder.toFixed(2)} / AX ${r.rx.axis}°`;
+      osLcs.textContent=`${l.toolCurveSpherical.toFixed(2)} D`; osLcc.textContent=`${l.toolCurveCylindrical.toFixed(2)} D`; osLca.textContent=`${l.generatorAxis}°`;
+      osTransposed.textContent = l.transposed?`Transposed: SPH ${l.transposedRx.sphere.toFixed(2)} / CYL ${l.transposedRx.cylinder.toFixed(2)} / AX ${l.transposedRx.axis}°`:`SPH ${l.rx.sphere.toFixed(2)} / CYL ${l.rx.cylinder.toFixed(2)} / AX ${l.rx.axis}°`;
+      calcResults.classList.add('visible');
+      fetchOmaSnippet(`${data.jobId}-OD`);
+    }
+
+    async function fetchOmaSnippet(jobId) {
+      try {
+        const r = await fetch(`/api/jobs/${jobId}/oma`); const d = await r.json();
+        if (d.lines) {
+          const omaLines = [
+            `JOB:${d.lines.id}`,`PATNAME:${d.lines.patientName}`,
+            `SPH:${d.lines.sphere.toFixed(2)}`,`CYL:${d.lines.cylinder.toFixed(2)}`,`AX:${d.lines.axis}`,
+            d.lines.add?`ADD:${d.lines.add.toFixed(2)}`:null,
+            d.lines.isFinishedLens?`STATUS:FINISHED_STOCK`:null,
+            !d.lines.isFinishedLens && d.lines.lensCurveSpherical!==undefined?`LCS:${d.lines.lensCurveSpherical.toFixed(2)}`:null,
+            !d.lines.isFinishedLens && d.lines.lensCurveCylinder!==undefined?`LCC:${d.lines.lensCurveCylinder.toFixed(2)}`:null,
+            !d.lines.isFinishedLens && d.lines.lensCurveAxis!==undefined?`LCA:${d.lines.lensCurveAxis}`:null,
+          ].filter(Boolean).join('\n');
+          omaSnippet.textContent = `OMA Data Frame (${jobId}):\nSTX\n${omaLines}\nETX`;
+          omaSnippet.classList.add('visible');
+        }
+      } catch(e) { console.error('OMA snippet fetch failed:', e); }
+    }
+
+    $('clearLogsBtn').addEventListener('click', () => { logViewer.innerHTML='<div class="empty-state"><div class="empty-state-icon">📡</div><div>Logs cleared</div></div>'; logCount.textContent='0'; });
+    function showToast(m) { toast.textContent=m; toast.classList.add('show'); setTimeout(()=>toast.classList.remove('show'),3000); }
+
+    // Tracer
+    let currentTraceData = null;
+    async function pullTrace() {
+      const jobId = $('traceJobId').value.trim();
+      if (!jobId) { showToast('Enter a Job ID'); return; }
+      const btn = $('pullTraceBtn');
+      const status = $('traceStatus');
+      btn.disabled = true;
+      btn.innerHTML = '<div class="spinner"></div><span>Loading...</span>';
+      status.textContent = 'Fetching trace data...';
+      try {
+        const res = await fetch(`/api/jobs/${jobId}/trace`);
+        if (!res.ok) {
+          if (res.status === 404) {
+            const errData = await res.json();
+            status.innerHTML = errData.error === 'No trace data found for this job' 
+              ? '⚠️ No trace data found. Please run the 4t Tracer first.'
+              : `⚠️ Job not found: ${jobId}`;
+          } else { status.textContent = `⚠️ Error: ${res.status}`; }
+          $('traceCanvasContainer').style.display = 'none';
+          currentTraceData = null;
+          updateSafetyCheck();
+          return;
+        }
+        const data = await res.json();
+        currentTraceData = data;
+        $('traceCanvasContainer').style.display = 'block';
+        status.innerHTML = `✅ Loaded trace for <strong>${jobId}</strong>: ${data.pointCount} points`;
+        renderTraceCanvas(data);
+        renderTraceMeasurements(data);
+        updateSafetyCheck();
+      } catch(err) {
+        status.textContent = `❌ Failed to fetch trace: ${err.message}`;
+        $('traceCanvasContainer').style.display = 'none';
+        currentTraceData = null;
+        updateSafetyCheck();
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>⬇</span><span>Pull Trace</span>';
+      }
+    }
+    function renderTraceCanvas(data) {
+      const canvas = $('traceCanvas');
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const trace = data.traceData;
+      const points = trace.length;
+      const coords = trace.map((r, i) => {
+        const angle = (i / points) * 2 * Math.PI;
+        return { x: r * Math.cos(angle), y: r * Math.sin(angle) };
+      });
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (const p of coords) {
+        if (p.x < minX) minX = p.x;
+        if (p.x > maxX) maxX = p.x;
+        if (p.y < minY) minY = p.y;
+        if (p.y > maxY) maxY = p.y;
+      }
+      const maxRange = Math.max(maxX - minX, maxY - minY);
+      const padding = 20;
+      const scale = (w - padding * 2) / maxRange;
+      const cx = w / 2, cy = h / 2;
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.2)';
+      ctx.lineWidth = 0.5;
+      ctx.beginPath();
+      ctx.moveTo(padding, cy); ctx.lineTo(w - padding, cy);
+      ctx.moveTo(cx, padding); ctx.lineTo(cx, h - padding);
+      ctx.stroke();
+      ctx.beginPath();
+      for (let i = 0; i < coords.length; i++) {
+        const x = cx + coords[i].x * scale;
+        const y = cy - coords[i].y * scale;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(0, 212, 170, 0.1)';
+      ctx.fill();
+      ctx.strokeStyle = 'var(--accent)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      const startX = cx + coords[0].x * scale;
+      const startY = cy - coords[0].y * scale;
+      ctx.beginPath();
+      ctx.arc(startX, startY, 4, 0, 2 * Math.PI);
+      ctx.fillStyle = 'var(--danger)';
+      ctx.fill();
+    }
+    function renderTraceMeasurements(data) {
+      const m = data.frameMeasurements;
+      const j = data.jobRef;
+      $('traceMeasurements').innerHTML = `
+        <div class="grid-2" style="gap: var(--space-2);">
+          <div><strong>A:</strong> ${m.aDimension.toFixed(1)} mm</div>
+          <div><strong>B:</strong> ${m.bDimension.toFixed(1)} mm</div>
+          <div><strong>ED:</strong> ${m.effectiveDiameter.toFixed(1)} mm</div>
+          <div><strong>DBL:</strong> ${m.dbl.toFixed(1)} mm</div>
+        </div>
+        <div style="margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--border-subtle); font-size: 0.75rem; color: var(--text-tertiary);">
+          <div>Patient: ${j.patientName}</div>
+          <div>RX: SPH ${j.sphere} / CYL ${j.cylinder}</div>
+          <div>Points: ${data.pointCount}</div>
+        </div>
+      `;
+    }
+    function updateSafetyCheck() {
+      const check = $('traceSafetyCheck');
+      if (!currentTraceData) {
+        check.innerHTML = '<span style="color: var(--danger); font-size: 0.75rem; font-weight: 600;">⚠️ No trace data found. Please run the 4t Tracer first.</span>';
+      } else {
+        check.innerHTML = '<span style="color: var(--success); font-size: 0.75rem; font-weight: 600;">✅ Trace data loaded and verified</span>';
+      }
+    }
+    function clearTrace() {
+      currentTraceData = null;
+      $('traceJobId').value = '';
+      $('traceCanvasContainer').style.display = 'none';
+      $('traceStatus').textContent = '';
+      $('traceMeasurements').innerHTML = '<div style="color: var(--text-tertiary);">Pull a trace to see measurements</div>';
+      updateSafetyCheck();
+    }
+
+    // Lens Family Auto-Selection
+    let lensFamilies = [], selectedFamilyId = null, autoSelectedCurve = null;
+    async function loadLensFamilies() {
+      try {
+        const r = await fetch('/api/lenses/families');
+        const d = await r.json();
+        lensFamilies = d.families || [];
+        const sel = $('lensFamilySelect');
+        sel.innerHTML = '<option value="">— Select a Lens —</option>' +
+          lensFamilies.map(f => `<option value="${f.id}">${f.brand_name} (${f.material_type}, n=${f.refractive_index.toFixed(3)})</option>`).join('');
+      } catch(e) { console.error('Family load failed:', e); }
+    }
+    async function triggerAutoSelect() {
+      const familyId = parseInt($('lensFamilySelect').value);
+      if (!familyId || isNaN(familyId)) { clearAutoSelect(); return; }
+      const family = lensFamilies.find(f => f.id == familyId);
+      if (!family) return;
+      selectedFamilyId = familyId;
+      const sphere = parseFloat($('odSphere').value) || 0;
+      const cylinder = parseFloat($('odCylinder').value) || 0;
+      try {
+        const r = await fetch(`/api/lenses/auto-select/${familyId}?sphere=${sphere}&cylinder=${cylinder}`);
+        if (!r.ok) {
+          $('autoSelectStatus').innerHTML = '<span style="color: var(--warning);">⚠️ No base curve match for this RX</span>';
+          $('autoSelectBadge').style.display = 'none';
+          autoSelectedCurve = null;
+          $('overrideSection').style.display = 'none';
+          return;
+        }
+        const curve = await r.json();
+        autoSelectedCurve = curve;
+        $('lensMaterial').value = curve.material_type;
+        $('nominalBaseCurve').value = curve.nominal_base_curve;
+        $('trueBaseCurve').value = curve.true_base_curve;
+        $('centerThickness').value = curve.center_thickness_blank;
+        $('autoSelectBadge').style.display = 'inline-flex';
+        const se = sphere + cylinder / 2;
+        $('autoSelectStatus').innerHTML = `<span style="color: var(--success);">✅ Auto-Selected: <strong>${curve.nominal_base_curve.toFixed(2)} D</strong> (SE = ${se.toFixed(2)} D)</span>`;
+        $('overrideSection').style.display = 'block';
+        if (family.curves) {
+          const sel = $('lensCurveSelect');
+          sel.innerHTML = '<option value="">— Manual override —</option>' +
+            family.curves.map(c => `<option value="${c.id}" ${c.id === curve.id ? 'selected' : ''}>BC ${c.nominal_base_curve.toFixed(2)} D</option>`).join('');
+          sel.style.display = 'inline-block';
+        }
+      } catch(e) {
+        $('autoSelectStatus').innerHTML = `<span style="color: var(--danger);">Error: ${e.message}</span>`;
+      }
+    }
+    function overrideSelection() {
+      const sel = $('lensCurveSelect');
+      if (!sel.value || !selectedFamilyId) return;
+      const family = lensFamilies.find(f => f.id == selectedFamilyId);
+      if (!family || !family.curves) return;
+      const curve = family.curves.find(c => c.id == parseInt(sel.value));
+      if (!curve) return;
+      autoSelectedCurve = curve;
+      $('nominalBaseCurve').value = curve.nominal_base_curve;
+      $('trueBaseCurve').value = curve.true_base_curve;
+      $('centerThickness').value = curve.center_thickness_blank;
+      $('autoSelectBadge').style.display = 'inline-flex';
+      $('autoSelectStatus').innerHTML = `<span style="color: var(--accent);">🔄 Manual Override: BC ${curve.nominal_base_curve.toFixed(2)} D</span>`;
+      showToast(`Overridden to BC ${curve.nominal_base_curve} D`);
+    }
+    function clearAutoSelect() {
+      $('autoSelectBadge').style.display = 'none';
+      $('autoSelectStatus').textContent = '';
+      $('overrideSection').style.display = 'none';
+      $('lensCurveSelect').style.display = 'none';
+      autoSelectedCurve = null;
+    }
+    $('lensFamilySelect').addEventListener('change', triggerAutoSelect);
+    $('odSphere').addEventListener('change', triggerAutoSelect);
+    $('odCylinder').addEventListener('change', triggerAutoSelect);
+
+    // Init
+    setJobType('semi-finished');
+    loadLensFamilies();
+    updateSafetyCheck();
+    connectWS();
+    setInterval(async () => { try { const r=await fetch('/api/jobs'); const d=await r.json(); if(d.jobs){jobs=d.jobs;renderJobs();renderStats();} } catch(e){} }, 5000);
+    setInterval(async () => { try { const r=await fetch('/api/machines'); const d=await r.json(); if(d.machines){machines=d.machines;renderMachines();} } catch(e){} }, 10000);
+    setTimeout(refreshLensCatalog, 1000);
+  </script>
+</body>
+</html>

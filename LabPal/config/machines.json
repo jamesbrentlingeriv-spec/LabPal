@@ -1,0 +1,47 @@
+{
+  "machines": [
+    {
+      "id": "tracer-4t",
+      "name": "National Optronics 4t Tracer",
+      "type": "tracer",
+      "comPort": "COM1",
+      "baudRate": 9600,
+      "dataBits": 8,
+      "stopBits": 1,
+      "parity": "none",
+      "description": "Sends 3D frame traces",
+      "enabled": true,
+      "mockMode": true
+    },
+    {
+      "id": "generator-2g",
+      "name": "National Optronics 2g Generator",
+      "type": "generator",
+      "comPort": "COM2",
+      "baudRate": 9600,
+      "dataBits": 8,
+      "stopBits": 1,
+      "parity": "none",
+      "description": "Receives lens surfacing curves",
+      "enabled": true,
+      "mockMode": true
+    },
+    {
+      "id": "edger-7e",
+      "name": "National Optronics 7e Edger",
+      "type": "edger",
+      "comPort": "COM3",
+      "baudRate": 9600,
+      "dataBits": 8,
+      "stopBits": 1,
+      "parity": "none",
+      "description": "Receives lens shape and beveling data",
+      "enabled": true,
+      "mockMode": true
+    }
+  ],
+  "server": {
+    "port": 3001,
+    "wsPort": 3002
+  }
+}
